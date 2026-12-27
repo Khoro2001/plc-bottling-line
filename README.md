@@ -2,6 +2,8 @@
 
 A bottling line that runs in the browser, controlled by real PLC code. Bottles are fed, filled, capped, inspected and sorted in 3D while the program behind it runs every 10 milliseconds. Break something and the PLC finds the fault, stops the line safely and says what to fix. Wear out the motor and the system says how long it has left.
 
+**[Open the live demo](https://khoro2001.github.io/plc-bottling-line/)**
+
 Built by **Murendeni Mulaudzi** ([Khoro2001](https://github.com/Khoro2001)).
 
 ## Purpose
@@ -81,6 +83,7 @@ These motors are simulated, and their damage grows in the same way the forecast 
 ```text
 plc-bottling-line/
 ├── .github/workflows/
+│   ├── pages.yml          Publishes the live demo
 │   └── tests.yml          Type check, tests and build on every push
 ├── plc/                   The control program
 │   ├── io.st              Every signal between PLC and machine
