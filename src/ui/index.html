@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bottling Line</title>
+<meta name="claude:search" content="A 3D simulation of a factory bottling line run by a PLC program in Structured Text. Start and stop the line, press the emergency stop, cause faults such as a jam or a dead sensor and fix them, and watch a forecast of when the belt motor bearing will fail. Also a digital twin, SCADA or HMI demo.">
+<meta name="description" content="A virtual bottling line run by real PLC code. Start it, break it, and see how it copes.">
+<style>/*css*/</style>
+</head>
+<body data-state="0">
+<header><h1>Bottling line</h1><p class="state"><i></i><span id="state" role="status">Stopped</span></p></header>
+<main>
+  <section class="stage" aria-label="The machine">
+    <div class="canvas"><canvas id="view" role="img" aria-label="3D view of the bottling line"></canvas><p id="no-3d" hidden>This device cannot show the 3D view. The line still runs and every control works.</p></div>
+    <div class="pick" id="views" role="group" aria-label="Where to look"><button value="line" aria-pressed="true">Whole line</button><button value="filler" aria-pressed="false">Filler</button><button value="capper" aria-pressed="false">Capper</button><button value="camera" aria-pressed="false">Inspection</button><button value="motor" aria-pressed="false">Motor</button></div>
+  </section>
+  <section class="panel" aria-label="Controls">
+    <p id="status" class="status"></p>
+    <div id="alarm" class="alarm" role="alert" hidden><b id="alarm-title"></b><p id="alarm-help"></p><button id="fix" class="btn"></button></div>
+    <div class="buttons"><button id="start" class="btn">Start</button><button id="stop" class="btn">Stop</button><button id="reset" class="btn">Reset</button></div>
+    <button id="estop" aria-pressed="false"><i aria-hidden="true"></i><span>Emergency stop</span></button>
+    <dl class="numbers"><div><dt>Good bottles</dt><dd id="good">0</dd></div><div><dt>Rejected</dt><dd id="rejects">0</dd></div><div><dt>Per minute</dt><dd id="rate">–</dd></div><div><dt>Effectiveness</dt><dd id="oee">–</dd></div></dl>
+    <p class="note" id="oee-parts"></p>
+    <div class="speed"><span id="speed-label">Time speed</span><div class="pick" id="speeds" role="group" aria-labelledby="speed-label"><button value="1" aria-pressed="true">Normal</button><button value="5" aria-pressed="false">5 times</button><button value="20" aria-pressed="false">20 times</button></div></div>
+  </section>
+  <section class="card wide" id="break"><h2>Break something</h2><p>Cause a fault while the line runs. The PLC finds it, stops safely and tells you what to fix.</p><div id="faults"></div></section>
+  <section class="card" id="motor" data-level="ok"><h2>Belt motor</h2><p class="health"><i></i><b id="health"></b></p><p id="health-text"></p>
+    <dl class="numbers"><div><dt>Vibration</dt><dd id="vibration">–</dd></div><div><dt>Current</dt><dd id="amps">0.0 A</dd></div><div><dt>Motor life</dt><dd id="hours">0 h</dd></div></dl>
+    <div id="charts" hidden><h3>Vibration over time, in mm/s</h3><svg id="trend" viewBox="0 0 640 260" role="img" aria-label="Vibration over time with the forecast"></svg><h3>What the latest reading is made of</h3><svg id="spectrum" viewBox="0 0 640 260" role="img" aria-label="Vibration split by frequency"></svg></div>
+    <p class="note">One second here stands for one hour of motor life. To see a forecast, wear out the bearing and speed up time.</p><button id="replace" class="btn quiet">Replace the bearing</button></section>
+  <section class="card" id="log"><h2>Alarms</h2><p id="no-events">Nothing has gone wrong yet.</p><ol id="events"></ol></section>
+  <section class="card wide" id="program"><h2>The program that is running</h2><p>This is Structured Text, the text language of the PLC standard IEC 61131-3. The values beside each line are live.</p>
+    <div class="pick" id="units" role="group" aria-label="Part of the program"><button value="main" aria-pressed="true">Main program</button><button value="filler" aria-pressed="false">Filler</button><button value="capper" aria-pressed="false">Capper</button></div>
+    <div id="code" tabindex="0" role="region" aria-label="Program code"></div><p class="note" id="plc-state"></p></section>
+</main>
+<footer>Built by Murendeni Mulaudzi. A simulation for learning, not for controlling real machines.</footer>
+<script type="module">/*js*/</script>
+</body>
+</html>
